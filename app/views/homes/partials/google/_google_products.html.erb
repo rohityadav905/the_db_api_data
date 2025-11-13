@@ -1,0 +1,56 @@
+<% unless @products.present?  || @brands.present? || @compnies.present? %>
+	<div class="row">
+	  <div class="col-md-12 col-sm-12 text-center">
+	  	no record found
+	  </div>
+	</div>
+<% end %>
+
+<% @products.each do |product| %>
+	<% @product = product %>
+  <div class="col-md-12 col-sm-12">
+    <div class="vapor-list-1 mb30">
+      <div class="listing-container">
+        <!-- Product List Image -->
+        <div class="listing-image">
+          <!-- Play Button -->
+          <div class="play-btn">
+            <!-- <a href="https://www.youtube.com/watch?v=Q0CbN8sfihY" class="play-video">
+            <i class="fa fa-play"></i>
+            </a> -->
+          </div>
+          <!-- Buttons -->
+          <div class="buttons">
+            <a href="javascript:void(0);" data-original-title="Rate" data-toggle="tooltip" data-placement="bottom">
+            <i class="icon-heart"></i>
+            </a>
+            <%= render 'homes/partials/share', data: product  %>
+            <!-- <a href="javascript:void(0);" data-original-title="Share" data-toggle="tooltip" data-placement="bottom">
+            <i class="icon-share"></i>
+            </a> -->
+          </div>
+          <!-- Rating -->
+          <div class="stars">
+            <div class="rating">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-o"></i>
+            </div>
+          </div>
+          <!-- Image -->
+          <img src="/assets/posters/poster-1.jpg" alt="">
+        </div>
+        <!-- Product List Content -->
+        <div class="listing-content">
+          <div class="inner">
+            <h2 class="title"><%= product&.name %></h2>
+            <p><%= product&.description %></p>
+            <%= link_to "details", product_detail_home_path(product.hyphenated_name), method: :get, class: "btn btn-main btn-effect"%>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

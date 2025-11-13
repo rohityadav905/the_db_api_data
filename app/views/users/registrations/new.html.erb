@@ -1,0 +1,124 @@
+<!-- ===== Start of Signup wrapper ===== -->
+<div class="signup-wrapper">
+  <div class="small-dialog-headline">
+    <h4 class="text-center">Sign Up</h4>
+  </div>
+  <div class="small-dialog-content">
+    <!-- Start of Registration form -->
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), multipart: true) do |f| %>
+  		<%= render "users/shared/error_messages", resource: resource %>
+  		<div class="signup_field_overflow">
+	      <!-- <p class="status"></p> -->
+	      <div class="form-group">
+	        <label for="user_login">Choose Role</label>
+	        <p class=""><%= f.radio_button :user_role, 1, class: "publisher_radio_btn", checked: true %> PUBLISHER</p>
+	    		<p class=""><%= f.radio_button :user_role, 2, class: "distributor_radio_btn" %> DISTRIBUTOR</p>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Type of Use</label>
+	        <%= f.select :application_type_of_use, options_for_select(User::APPLICATION_TYPES_OF_USER), {}, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Application Name</label>
+	        <%= f.text_field :application_name, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Application URL</label>
+	        <%= f.text_field :application_url, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Application Summary</label>
+	        <%= f.text_area :application_summary, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">First Name</label>
+	        <%= f.text_field :first_name, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Last Name</label>
+	        <%= f.text_field :last_name, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Email</label>
+	        <%= f.email_field :email, autocomplete: "email", class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="password">Password</label>
+	        <% if @minimum_password_length %>
+			    	<em>(<%= @minimum_password_length %> characters minimum)</em>
+			    <% end %><br />
+			  	<%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="password">Password Confirmation</label>
+	        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Phone No</label>
+	        <%= f.number_field :phone_number, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Address 1</label>
+	        <%= f.text_field :address_1, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Address 2</label>
+	        <%= f.text_field :address_2, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">City</label>
+	        <%= f.text_field :city, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">State</label>
+	        <%= f.text_field :state, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Zipcode</label>
+	        <%= f.text_field :zipcode, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Country</label>
+	        <%= f.text_field :country, class: "form-control" %>
+	      </div>
+	      <div class="form-group">
+	        <label for="user_email">Upload Logo</label>
+	        <%= f.file_field :logo, class: "form-control" %>
+	      </div>
+    	</div>
+    	<p class="status"></p>
+      <div class="form-group">
+        <%= f.submit "Register", class: "btn btn-main btn-effect nomargin" %>
+      </div>
+    <% end %>
+    <!-- End of Registration form -->
+    <div class="bottom-links">
+      <span>
+      	Already have an account?
+      	<%= link_to "Sign in", new_user_session_path, class: "signInClick" %>
+      </span>
+			<%= link_to "Forgot Password", new_password_path(resource_name), class: "forgetPasswordClick pull-right" %><br />
+    </div>
+  </div>
+  <!-- .small-dialog-content -->
+</div>
+<%#= render "users/shared/links" %>
+<!-- ===== End of Signup wrapper ===== -->
+<style type="text/css">
+  .signup-wrapper .signup_field_overflow {
+  	overflow-y: scroll;
+		height: 500px;
+  }
+  .signup-wrapper .signup_field_overflow .form-group {
+  	margin-right: 1rem;
+  }
+</style>
+<script type="text/javascript">
+	$(".publisher_radio_btn").click(function(){
+		$(".publishers_fields").show();
+	});
+
+	$(".distributor_radio_btn").click(function(){
+		$(".publishers_fields").hide();
+	});
+</script>

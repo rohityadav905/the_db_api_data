@@ -1,0 +1,36 @@
+<div class="row">
+  <% @products.each do |product| %>
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="vapor-box-3 mb30">
+        <div class="listing-container">
+          <!-- Product List Image -->
+          <div class="listing-image">
+            <!-- Image -->
+            <%= link_to product_detail_home_path(product.hyphenated_name), method: :get, class: "" do %>
+            	<%= image_tag ((product&.product_logos&.first&.logo&.url.present? ? product&.product_logos&.first&.logo&.url : "/assets/posters/poster-1.jpg") rescue "") %>
+            <% end %>
+          </div>
+          <!-- Product List Content -->
+          <div class="listing-content">
+            <div class="inner">
+            	<%= link_to product_detail_home_path(product.hyphenated_name), method: :get, class: "" do %>
+            		<h2 class="title"><%= product&.name %></h2>
+            	<% end %>
+              
+              <!-- Rating -->
+              <div class="stars">
+                <div class="rating">
+                  <i class="fa fa-star"></i>
+                  <span>7.5/10</span>
+                  <span class="category"><%= product&.brand&.name %></span>
+                </div>
+              </div>
+              <p><%= product&.description %></p>
+              <%= link_to "details", product_detail_home_path(product.hyphenated_name), method: :get, class: "btn btn-main btn-effect" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

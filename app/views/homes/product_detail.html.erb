@@ -1,0 +1,271 @@
+<% # Meta information for the <head> section %>
+<% title @product&.name %>
+<% meta_tag :description, @product&.description %>
+<% meta_tag :keywords, @product&.hyphenated_name %>
+<!-- =============== START OF PRODUCT DETAIL INTRO =============== -->
+<!-- <section class="vapor-detail-intro overlay-gradient ptb100" style="background: url(/assets/other/product-detail-bg.jpg);"> -->
+<section class="vapor-detail-intro overlay-gradient ptb100" style="background: url( <%= @product.product_logos.first.logo.url rescue '/assets/other/product-detail-bg.jpg' %>);">
+  <div class="container">
+    <div class="product-details">
+      <h3 class="title"><%= @product&.name %></h3>
+      <ul class="vapor-subtext">
+        <li><%= @product.distributor.email rescue "N/A" %></li>
+        <li><%= @product&.brand&.name %></li>
+        <li><%= @product&.brand&.company&.name %></li>
+      </ul>
+      <!-- <a href="javascript:void(0);" class="btn btn-main btn-effect">trailer</a>
+      <a href="javascript:void(0);" class="btn btn-main btn-effect">watch later</a>
+      <a href="javascript:void(0);" class="btn rate-vapor"><i class="icon-heart"></i></a> -->
+      <div class="rating mt10">
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star-o"></i>
+        <span>296 Ratings</span>
+      </div>
+    </div>
+    <!-- <a href="https://www.youtube.com/watch?v=Q0CbN8sfihY" class="play-video">
+    <i class="fa fa-play"></i>
+    </a> -->
+  </div>
+</section>
+<!-- =============== END OF PRODUCT DETAIL INTRO =============== -->
+<!-- =============== START OF PRODUCT DETAIL MAIN SECTION =============== -->
+
+<section class="vapor-detail-main pd_100_0">
+  <div class="container">
+    <div class="row">
+      <!-- Start of Product Main -->
+      <div class="col-lg-8 col-sm-12">
+        <div class="inner pr50">
+          <!-- Storyline -->
+          <div class="storyline">
+            <h3 class="title"><%= @product&.name %></h3>
+            <p><%= @product&.description %></p>
+          </div>
+          <!-- Media -->
+          <div class="product-media mt50">
+          	<%= render 'homes/product_photos' %>
+          </div>
+        </div>
+      </div>
+      <!-- End of Product Main -->
+      <!-- Start of Sidebar -->
+      <div class="col-lg-4 col-sm-12">
+        <div class="sidebar leaderboard">
+					<aside class="widget widget-vapor-cast">
+						<h4 class="title"><bdi>Details</bdi></h4>
+						<div class="leaders">
+							<% @product.categories.each do |category| %>
+								<% category.sub_categories.each do |sub_category| %>
+									<%= link_to company_detail_path(@product&.brand&.company&.hyphenated_name), method: :get do %>
+									  <div class="edit_leader">
+									    <div class="avatar">
+									      <img loading="lazy" class="avatar" src="/assets/celebrities/celebrity1.jpg" alt="heli5m">
+									    </div>
+									    <div class="info">
+									      <p class="edit_count">
+									        Company<br>
+									        <span><%= @product&.brand&.company&.name %></span>
+									      </p>
+									    </div>
+									  </div>
+								  <% end %>
+								  <%= link_to brand_detail_path(@product&.brand&.hyphenated_name), method: :get do %>
+									  <div class="edit_leader">
+									    <div class="avatar">
+									      <img loading="lazy" class="avatar" src="/assets/celebrities/celebrity1.jpg" alt="heli5m">
+									    </div>
+									    <div class="info">
+									      <p class="edit_count">
+									        Brand<br>
+									        <span><%= @product&.brand&.name %></span>
+									      </p>
+									    </div>
+									  </div>
+									<% end %>
+								<% end %>
+	            <% end %>
+						</div>
+					</aside>
+        </div>
+      </div>
+      <!-- End of Sidebar -->
+    </div>
+  </div>
+</section>
+<!-- =============== END OF PRODUCT DETAIL MAIN SECTION =============== -->
+<section class="vapor-detail-main ptb50 flavor_with_sku">
+	<div class="container">
+    <div class="row">
+    	<div class="col-lg-8 col-sm-12">
+    		<div class="flavor_border e_liquid_flavor">
+	        <div class="inner pd_20">
+	          <!-- Storyline -->
+	          <%#= form_tag search_sub_cat_option_by_flavor_path, method: :post, multipart: true, remote: true do %>
+		          <%= hidden_field_tag :product_id, @product.id, id: "filter_product_id" %>
+		          <% @product.categories.each do |category| %>
+		          	<%= hidden_field_tag :category_id, category.id, id: "filter_category_id" %>
+	            	<% category.sub_categories.each do |sub_category| %>
+            			<%= hidden_field_tag :sub_category_id, sub_category.id, id: "filter_sub_category_id" %>
+				          <div class="flavor_nicotine">
+					          <div class="storyline">
+					            <h4 class="title"><bdi>Flavors</bdi></h4>
+				            	<ul class="ul_flavor">
+				            		<% sub_category.sub_category_options.map(&:variant_name).uniq.each_with_index do |variant_name, index| %>
+				            			<%# id_flavor =  variant_name.gsub(' ', '') %>
+										      <li class="radio-toolbar">
+										      	<input type="radio" name="radio_variant_name" value="<%= variant_name %>" required=true id="variant_name_<%= index %>_click">
+										      	<label for="variant_name_<%= index %>_click"><%= variant_name %></label>
+										      	<script type="text/javascript">
+											      	$("#variant_name_<%= index %>_click").click(function() { 
+											      		flavor = $(this).val();
+											      		$("#hidden_variant_name").val(flavor);
+											      	});
+										      	</script>
+										      </li>
+										    <% end %>
+				            	</ul>
+					          </div>
+					          <div class="storyline pd_t_20">
+					            <h4 class="title"><bdi>Nic Levels</bdi></h4>
+					            <ul class="ul_nic_level">
+				            		<% sub_category.sub_category_options.map(&:nicotine_level).uniq.each_with_index do |nicotine_level, index| %>
+				            			<%# id_nic_level =  nicotine_level.gsub(' ', '') %>
+										      <li class="radio-toolbar">
+										      	<input type="radio" name="radio_nicotine_level" value="<%= nicotine_level %>" required=true id="nicotine_level_<%= index %>_click">
+										      	<label for="nicotine_level_<%= index %>_click"><%= nicotine_level %></label>
+										      	<script type="text/javascript">
+											      	$("#nicotine_level_<%= index %>_click").click(function() { 
+											      		nicotine = $(this).val();
+											      		$("#hidden_nicotine_level").val(nicotine);
+											      	});
+										      	</script>
+										      </li>
+										    <% end %>
+				            	</ul>
+					          </div>
+					        </div>
+					        <div >
+				        <% end %>
+					    <% end %>
+					    <%= hidden_field_tag :variant_name, "", id: "hidden_variant_name" %>
+					    <%= hidden_field_tag :nicotine_level, "", id: "hidden_nicotine_level" %>
+					    <div class="col-lg-12 col-sm-12 text-center">
+					    	<%= submit_tag "MSRP FILTER", class: "btn btn-main", id: "filter_sub_category_options" %>
+					  	</div>
+					  <%# end %>
+	        </div>
+	      </div>
+      </div>
+      <!-- Start of Product Main -->
+      <div class="">
+      	<div class="ptb30">
+      		<div class="inner pd_20_0">
+	      		<div class="storyline">
+	            <h3 class="title"></h3>
+	          </div>
+	        </div>
+	        <div class="show_sub_category_option_lists">
+						<%= render partial: "homes/table_sub_category_option" if @sub_category_options.present? %>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- =============== START OF RECOMMENDED PRODUCTS SECTION =============== -->
+<section class="recommended-vapors bg-light ptb100">
+  <div class="container">
+    <!-- Start of row -->
+    <div class="row">
+      <div class="col-md-8 col-sm-12">
+        <h2 class="title">People who liked this also liked...</h2>
+      </div>
+    </div>
+    <!-- End of row -->
+    <!-- Start of Latest Product Slider -->
+    <div class="owl-carousel recommended-slider mt20">
+      <!-- === Start of Sliding Item 1 === -->
+      <% Product.take(6).each do |product| %>
+	      <div class="item">
+	        <!-- Start of Product Box -->
+	        <div class="product-box-1">
+	          <!-- Start of Poster -->
+	          <!-- <div class="poster"> -->
+          	<div class="">
+	          	<%= link_to product_detail_home_path(product&.hyphenated_name), method: :get do %>
+	              <img src="/assets/posters/poster-5.jpg" alt="">
+              <% end %>
+	          </div>
+	          <!-- End of Poster -->
+	          <!-- Start of Buttons -->
+	          <div class="buttons">
+	            <!-- <a href="https://www.youtube.com/watch?v=Q0CbN8sfihY" class="play-video">
+	            <i class="fa fa-play"></i>
+	            </a> -->
+	          </div>
+	          <!-- End of Buttons -->
+	          <!-- Start of Product Details -->
+	          <div class="product-details">
+	            <h4 class="vapor-title">
+	            	<%= link_to product_detail_home_path(product&.hyphenated_name), method: :get do %>
+		              <%= product&.name %>
+	              <% end %>
+	            </h4>
+	            <span class="released">
+	            	<%= link_to product_detail_home_path(product&.hyphenated_name), method: :get do %>
+		              <%= product&.created_at.strftime("%d %b %Y") %>
+	              <% end %>
+	            </span>
+	          </div>
+	          <!-- End of Product Details -->
+	          <!-- Start of Rating -->
+	          <div class="stars">
+	            <div class="rating">
+	              <i class="fa fa-star"></i>
+	              <i class="fa fa-star"></i>
+	              <i class="fa fa-star"></i>
+	              <i class="fa fa-star"></i>
+	              <i class="fa fa-star-half-o"></i>
+	            </div>
+	            <span>8.7 / 10</span>
+	          </div>
+	          <!-- End of Rating -->
+	        </div>
+	        <!-- End of Product Box -->
+	      </div>
+      <% end %>
+      <!-- === End of Sliding Item 1 === -->
+    </div>
+    <!-- End of Latest Products Slider -->
+  </div>
+</section>
+<!-- =============== END OF RECOMMENDED PRODUCTS SECTION =============== -->
+<style type="text/css">
+	.vapor-detail-intro {
+		background-repeat: unset !important;
+    background-size: unset !important;
+	}
+	.overlay-gradient .slotholder:after, .overlay-gradient:after, .blog-post .blog-thumb a:before, ul.blog-posts-widget .blog-content .blog-thumb a:before, .celebrity-list-1 .celebrity-image a:before, .celebrity-grid-1 .celebrity-image a:before, .bloglist-post-holder .bloglist-thumb-link .bloglist-post-thumbnail:after, .product-box-1 .poster:before, .product-detail-intro2 .product-poster:before {
+		background: transparent !important;
+	}
+</style>
+<script type="text/javascript">
+	$("#filter_sub_category_options").click(function() {
+    product_id              =  $("#filter_product_id").val();
+    category_id             =  $("#filter_category_id").val();
+    sub_category_id         =  $("#filter_sub_category_id").val();
+    nicotine_level          =  $("#hidden_nicotine_level").val();
+    variant_name            =  $("#hidden_variant_name").val();
+    
+    if ((variant_name != "") && (nicotine_level != "")) {
+	    $.ajax({
+	      url: '/search_sub_cat_option_by_flavor',
+	      method: 'post',
+	      data: { category_id: category_id, product_id: product_id, sub_category_id: sub_category_id, nicotine_level: nicotine_level, variant_name: variant_name  }
+	    });
+	  }
+  });
+</script>

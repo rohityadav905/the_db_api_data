@@ -1,0 +1,129 @@
+<!-- =============== START OF HEADER NAVIGATION =============== -->
+<!-- Insert the class "sticky" in the header if you want a sticky header -->
+<% if ( (params[:controller] == "homes") && (params[:action] == "contact_us") ) || ( (params[:controller] == "homes") && (params[:action] == "testimonials") )  || ( (params[:controller] == "homes") && (params[:action] == "pricing_plan") )  || ( (params[:controller] == "homes") && (params[:action] == "product_lists") )  || ( (params[:controller] == "homes") && (params[:action] == "sub_category_products") )  || ( (params[:controller] == "homes") && (params[:action] == "product_detail") )  || ( (params[:controller] == "homes") && (params[:action] == "company_detail") )  || ( (params[:controller] == "homes") && (params[:action] == "brand_detail") ) || ( (params[:controller] == "errors") && (params[:action] == "not_found") ) || ( (params[:controller] == "errors") && (params[:action] == "internal_server") ) || ( (params[:controller] == "errors") && (params[:action] == "unprocessable") ) %>
+	<header class="header">
+<% elsif ( (params[:controller] == "users/passwords") && (params[:action] == "new") ) || ( (params[:controller] == "users/passwords") && (params[:action] == "create") )|| ( (params[:controller] == "users/passwords") && (params[:action] == "edit") )|| ( (params[:controller] == "users/passwords") && (params[:action] == "update") ) %>
+	<header class="header up_background header header-fixed header-transparent text-white">
+<% else %>
+	<header class="header header-fixed header-transparent text-white">
+<% end %>
+  <div class="container-fluid">
+    <!-- ====== Start of Navbar ====== -->
+    <nav class="navbar navbar-expand-lg">
+      <%= link_to root_path, method: :get, class: "navbar-brand" do %>
+      	<!-- INSERT YOUR LOGO HERE -->
+        <img src="/assets/logo.svg" alt="logo" width="150" class="logo">
+        <!-- INSERT YOUR WHITE LOGO HERE -->
+        <img src="/assets/logo-white.svg" alt="white logo" width="150" class="logo-white">
+      <% end %>
+      <!-- Login Button on Responsive -->
+      <!-- <a href="#login-register-popup" class="login-mobile-btn popup-with-zoom-anim"><i class="icon-user"></i></a> -->
+      <%= link_to new_user_session_path, class: "login-mobile-btn popup-with-zoom-anim", method: :get do %>
+      	<i class="icon-user"></i>
+      <% end %>
+      <button id="mobile-nav-toggler" class="hamburger hamburger--collapse" type="button">
+      <span class="hamburger-box">
+      <span class="hamburger-inner"></span>
+      </span>
+      </button>
+      <!-- ====== Start of #main-nav ====== -->
+      <div class="navbar-collapse" id="main-nav">
+        <!-- ====== Start of Main Menu ====== -->
+        <ul class="navbar-nav mx-auto" id="main-menu">
+          <!-- Menu Item -->
+          <li class="nav-item dropdown">
+          	<%= link_to "Home", root_path, method: :get, class: "nav-link" %>
+          </li>
+          <!-- <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pages</a>
+            <ul class="dropdown-menu">
+              <li>
+                <%#= link_to "Login - Register", new_user_session_path, class: "dropdown-item", method: :get %>
+              </li>
+              <li>
+              	<%#= link_to "Contact us", contact_us_path, method: :get, class: "dropdown-item" %>
+              </li>
+              <li>
+                <%#= link_to "Pricing Plan", pricing_plan_path, class: "dropdown-item", method: :get %>
+              </li>
+              <li>
+              	<%#= link_to "Testimonials", testimonials_path, class: "dropdown-item", method: :get %>
+              </li>
+            </ul>
+          </li> -->
+          <!-- <li class="nav-item">
+            <%#= link_to "Contact us", contact_us_path, method: :get, class: "nav-link" %>
+          </li> -->
+          <!-- Menu Item -->
+          <% Category.all.each do |category| %>
+	          <li class="nav-item dropdown">
+	            <a class="nav-link dropdown-toggle" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><%= category&.name %></a>
+	            <!-- Dropdown Menu -->
+	            <ul class="dropdown-menu">
+	              <% category.sub_categories.all.each do |sub_category| %>
+	              <li>
+	                <%= link_to sub_category.name, sub_category_products_homes_path(sub_category&.hyphenated_name), class: "dropdown-item", method: :get %>
+	              </li>
+	              <% end %>
+	            </ul>
+	          </li>
+	        <% end %>
+	        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><%= "Companies" %></a>
+            <!-- Dropdown Menu -->
+            <ul class="dropdown-menu">
+              <% Company.all.each do |company| %>
+              <li>
+              	<%= link_to company.name, company_detail_path(company&.hyphenated_name), method: :get, class: "dropdown-item"%>
+              </li>
+              <% end %>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><%= "Brands" %></a>
+            <!-- Dropdown Menu -->
+            <ul class="dropdown-menu">
+              <% Brand.all.each do |brand| %>
+              <li>
+              	<%= link_to brand.name, brand_detail_path(brand&.hyphenated_name), method: :get, class: "dropdown-item"%>
+              </li>
+              <% end %>
+            </ul>
+          </li>
+        </ul>
+        <!-- ====== End of Main Menu ====== -->
+        <!-- ====== Start of Extra Nav ====== -->
+        <ul class="navbar-nav extra-nav">
+          <!-- Menu Item -->
+          <li class="nav-item">
+            <a class="nav-link toggle-search" href="javascript:void(0);">
+            <i class="fa fa-search"></i>
+            </a>
+          </li>
+          <!-- Menu Item -->
+          <li class="nav-item notification-wrapper">
+            <a class="nav-link notification" href="javascript:void(0);">
+            <i class="fa fa-globe"></i>
+            <span class="notification-count">2</span>
+            </a>
+          </li>
+          <!-- Menu Item -->
+          <li class="nav-item m-auto">
+						<%= button_to new_user_session_path, class: "btn btn-main login-btn", method: :get do %> 
+							<i class="icon-user"></i>login
+						<% end %> 
+					</li>
+					<!-- <li class="nav-item m-auto">
+					  <%#= link_to new_user_session_path, class: "btn btn-main login-btn popup-with-zoom-anim", method: :get do %>
+					  	<i class="icon-user"></i>login
+					  <%# end %>
+					</li> -->
+        </ul>
+        <!-- ====== End of Extra Nav ====== -->
+      </div>
+      <!-- ====== End of #main-nav ====== -->
+    </nav>
+    <!-- ====== End of Navbar ====== -->
+  </div>
+</header>
+<!-- =============== END OF HEADER NAVIGATION =============== -->

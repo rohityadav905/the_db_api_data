@@ -1,0 +1,45 @@
+<!-- ===== Start of Signin wrapper ===== -->
+<div class="signin-wrapper">
+  <div class="small-dialog-headline">
+    <h4 class="text-center">Sign in</h4>
+  </div>
+  <div class="small-dialog-content">
+    <!-- Start of Login form -->
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  		<%= render "users/shared/error_messages", resource: resource %>
+      <p class="status"></p>
+      <div class="form-group">
+        <label for="username">Username or Email *</label>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "Your Username or Email *" %>
+      </div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <%= f.password_field :password, autocomplete: "current-password", class: "form-control", placeholder: "Your Password *" %>
+      </div>
+      <div class="form-group">
+      	<% if devise_mapping.rememberable? %>
+	        <div class="checkbox pad-bottom-10">
+	          <%= f.check_box :remember_me %>
+	          <label for="check1">Keep me signed in</label>
+	        </div>
+	      <% end %>
+      </div>
+      <div class="form-group">
+      	<%= f.submit "Sign in", class: "btn btn-main btn-effect nomargin" %>
+      </div>
+    <% end %>
+    <!-- End of Login form -->
+    <div class="bottom-links">
+      <span>
+      	Not a member?
+      	<%= link_to "Sign up", new_user_registration_path, class: "signUpClick" %>
+      </span>
+      <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+			  <%= link_to "Forgot Password", new_password_path(resource_name), class: "forgetPasswordClick pull-right" %><br />
+			<% end %>
+    </div>
+  </div>
+</div>
+<%#= render "users/shared/links" %>
+<!-- ===== End of Signin wrapper ===== -->
+

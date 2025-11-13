@@ -1,0 +1,18 @@
+<table class="table table-bordered border-primary">
+	<thead>
+    <tr>
+    	<th class="rm_th_border_tl">Retail Pricing</th>
+      <th class="th_td_green">Premium</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+		<% @sub_category_options.each do |option| %>
+      <tr>
+      	<td><%= (option.bottle_size.present? ? option.bottle_size : option.liquid_capacity) %></td>
+        <td class="th_td_green"><%= option.sku %></td>
+        <td><%= option.msrp %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

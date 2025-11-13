@@ -1,0 +1,33 @@
+<%= form_tag({controller: 'products', action: 'update'}, {method: :patch, multipart: true }) do %>
+	<%= hidden_field_tag :id, @product.id  %><br>
+  <br>
+	<label class="label-grey">Name</label>
+	<%= text_field_tag :name, @product.name  %><br><br>
+	
+	<label class="label-grey">Product Logo</label>
+	<%= file_field_tag :logo, multiple: true, name: "logo_images[]" %><br><br>
+
+	<label class="label-grey">Description</label>
+	<%= text_field_tag :description, @product.description  %><br>
+
+	<label class="label-grey">Popularity</label>
+	<%= number_field_tag :popularity, @product.popularity  %><br>
+
+	<label class="label-grey">Release date</label>
+	<%= date_field_tag :release_date, @product.release_date  %><br>
+
+	<label class="label-grey">Revenue</label>
+	<%= number_field_tag :revenue, @product.revenue  %><br>
+
+	<label class="label-grey">Product type ids</label>
+	<ul>
+	  <% ProductType.all.each do |product_type| %>
+      <li>
+        <%= check_box_tag 'product_type_ids[]', product_type.id, (@product.product_types.pluck(:id).include?(product_type.id)) %>
+        <%= product_type.name %>
+      </li>
+	  <% end %>
+	</ul><br>
+	<br>
+  <%= submit_tag "Save", class: ""  %>
+<% end %>

@@ -1,0 +1,66 @@
+<% # Meta information for the <head> section %>
+<% title @category&.name %>
+<% meta_tag :description, @sub_category&.name %>
+<% meta_tag :keywords, @sub_category&.hyphenated_name %>
+<!-- =============== START OF PAGE HEADER =============== -->
+<section class="page-header overlay-gradient" style="background: url(/assets/posters/product-collection.jpg);">
+  <div class="container">
+    <div class="inner">
+      <h2 class="title"><%= @category.name %> | <%= @sub_category.name %></h2>
+      <ol class="breadcrumb">
+        <li><%= link_to "Home", root_path, class: "", method: :get %></li>
+        <li>Product List</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- =============== END OF PAGE HEADER =============== -->
+<!-- =============== START OF MAIN =============== -->
+<main class="ptb100 my_css_product_lists">
+  <div class="container">
+    <!-- Start of Filters -->
+    <div class="row mb100">
+      <div class="col-md-6">
+        <!-- Layout Switcher -->
+        <div class="layout-switcher">
+          <%= link_to sub_category_products_homes_path(@sub_category&.hyphenated_name, view: "normal"), method: :get, class: "list #{@view == "normal" ? 'active' : ''}" do %>
+          	<i class="fa fa-align-justify"></i>
+          <% end %>
+          <%= link_to sub_category_products_homes_path(@sub_category&.hyphenated_name, view: "grid"), method: :get, class: "grid #{@view == "grid" ? 'active' : ''}" do %>
+          	<i class="fa fa-th"></i>
+          <% end %>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <!-- Sort by -->
+        <div class="sort-by">
+          <div class="sort-by-select">
+            <select class="chosen-select-no-single">
+              <option>Default Order</option>
+              <option>Featured</option>
+              <option>Top Viewed</option>
+              <option>Top Rated</option>
+              <option>Newest</option>
+              <option>Oldest</option>
+            </select>
+          </div>
+        </div>
+        <!-- Sort by / End -->
+      </div>
+    </div>
+    <!-- End of Filters -->
+    <% if (@view == "normal") %>
+    	<%= render 'homes/partials/product_list_normal' %>
+    <% else %>
+    	<%= render 'homes/partials/product_list_grid' %>
+    <% end %>
+    <!-- Start of Pagination -->
+    <div class="row">
+      <div class="col-md-12 col-sm-12">
+      	<%= paginate @products %>
+      </div>
+    </div>
+    <!-- End of Pagination -->
+  </div>
+</main>
+<!-- =============== END OF MAIN =============== -->

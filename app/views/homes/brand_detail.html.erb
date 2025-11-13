@@ -1,0 +1,85 @@
+<% # Meta information for the <head> section %>
+<% title @brand&.name %>
+<% meta_tag :description, @brand&.company&.name %>
+<% meta_tag :keywords, @brand&.hyphenated_name %>
+<section class="page-header overlay-gradient" style="background: url(/assets/posters/product-collection.jpg);">
+  <div class="container">
+    <div class="inner">
+      <h2 class="title"><%= @brand&.name %></h2>
+      <ol class="breadcrumb">
+        <li><%= link_to "Home", root_path, method: :get %></li>
+        <li><%= @brand&.name %></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- =============== END OF PAGE HEADER =============== -->
+<!-- =============== START OF MAIN =============== -->
+<main class="ptb100">
+  <div class="container">
+    <!-- Start of Filters -->
+    <div class="row mb50">
+      <div class="col-md-6">
+        <!-- Layout Switcher -->
+        <div class="layout-switcher">
+          <!-- <a href="celebrities-list.html" class="list"><i class="fa fa-align-justify"></i></a>
+          <a href="celebrities-grid.html" class="grid active"><i class="fa fa-th"></i></a> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <!-- Sort by -->
+        <div class="sort-by">
+          <div class="sort-by-select">
+            <select class="chosen-select-no-single">
+              <option>Default Order</option>
+              <option>Featured</option>
+              <option>Top Viewed</option>
+              <option>Top Rated</option>
+              <option>Newest</option>
+              <option>Oldest</option>
+            </select>
+          </div>
+        </div>
+        <!-- Sort by / End -->
+      </div>
+    </div>
+    <!-- End of Filters -->
+    <!-- Start of Brands Grid -->
+    <div class="row">
+      <!-- Brand Grid Item -->
+      <% @products.each do |product| %>
+	      <div class="col-lg-4 col-md-6 col-sm-12">
+	        <div class="celebrity-grid-1">
+	          <div class="celeb-container">
+	            <!-- Brand Image -->
+	            <div class="celebrity-image">
+	            	<%= link_to product_detail_home_path(product&.hyphenated_name), method: :get do %>
+	              	<img src="/assets/celebrities/celebrity1.jpg" alt="">
+	              <% end %>
+	            </div>
+	            <!-- Brand Content -->
+	            <div class="celebrity-content">
+	              <div class="inner">
+	                <h3 class="title">
+	                	<%= link_to product_detail_home_path(product&.hyphenated_name), method: :get do %>
+	              			<%= product&.name %>
+	              		<% end %>
+	                </h3>
+	                <p><%= product&.description %></p>
+	              </div>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+      <% end %>
+    </div>
+    <!-- End of Celebrities Grid -->
+    <!-- Start of Pagination -->
+    <div class="row">
+      <div class="col-md-12 col-sm-12">
+      	<%= paginate @products %>
+      </div>
+    </div>
+    <!-- End of Pagination -->
+  </div>
+</main>

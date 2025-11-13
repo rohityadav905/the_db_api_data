@@ -1,0 +1,44 @@
+<div class="api_key">
+	<h3>You can see your API key here.</h3>
+	<div class="row">
+    <div class="col">
+			<div class="form-group">
+				<label>API Key</label>
+				<input type="text" name="" value="Click to show button to see API keys" class="form-control" id="dummy_input_api_key" readonly="">
+				<input type="text" name="" value="<%= current_user.api_key %>" class="form-control" id="input_api_key" readonly="">
+			</div>
+		</div>
+		<div class="col">
+			<div class="form-group">
+				<label>Click to see</label><br>
+				<button id="show_api_key_btn">Show</button>
+				<button id="hide_api_key_btn">Hide</button>
+				<%= link_to reset_api_key_path, method: :get, class:"", id: "reset_api_key_btn" do %>
+					<button>Reset</button>
+				<% end %>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	$("#input_api_key").hide();
+	$("#hide_api_key_btn").hide();
+	$("#reset_api_key_btn").hide();
+
+	$("#show_api_key_btn").click(function(){
+		$("#input_api_key").show();
+		$("#dummy_input_api_key").hide();
+		$("#hide_api_key_btn").show();
+		$("#reset_api_key_btn").show();
+		$(this).hide();
+	});
+
+	$("#hide_api_key_btn").click(function(){
+		$("#input_api_key").hide();
+		$("#dummy_input_api_key").show();
+		$("#show_api_key_btn").show();
+		$("#reset_api_key_btn").hide();
+		$(this).hide();
+	});
+</script>

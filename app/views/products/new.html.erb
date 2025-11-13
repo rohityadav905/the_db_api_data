@@ -1,0 +1,35 @@
+<%= form_tag({controller: 'products', action: 'create'}, {method: :post, multipart: true }) do %>
+  <br>
+	<label class="label-grey">Name</label>
+	<%= text_field_tag :name  %><br><br>
+
+	<label class="label-grey">Product Logo</label>
+	<%= file_field_tag :logo, multiple: true, name: "logo_images[]" %><br><br>
+
+	<label class="label-grey">Description</label>
+	<%= text_field_tag :description  %><br>
+
+	<label class="label-grey">Popularity</label>
+	<%= number_field_tag :popularity  %><br>
+
+	<label class="label-grey">Release date</label>
+	<%= date_field_tag :release_date  %><br>
+
+	<label class="label-grey">Revenue</label>
+	<%= number_field_tag :revenue  %><br>
+
+	<!-- <label class="label-grey">Status</label> -->
+	<%#= select_tag 'status', options_for_select(PRODUCT::PRODUCT_STATUS, include_blank: false)  %><br>
+
+	<label class="label-grey">Product type ids</label>
+	<ul>
+	  <% ProductType.all.each do |product_type| %>
+      <li>
+        <%= check_box_tag 'product_type_ids[]', product_type.id %>
+        <%= product_type.name %>
+      </li>
+	  <% end %>
+	</ul><br>
+	<br>
+  <%= submit_tag "Save", class: ""  %>
+<% end %>

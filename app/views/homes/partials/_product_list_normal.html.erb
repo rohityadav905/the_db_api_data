@@ -1,0 +1,50 @@
+<div class="row">
+  <% @products.each do |product| %>
+    <div class="col-md-12 col-sm-12">
+      <div class="vapor-list-2">
+        <div class="listing-container">
+          <!-- Product List Image -->
+          <div class="listing-image">
+            <!-- Image -->
+            <div class="img-wrapper">
+              <div class="image_link">
+	              <%= link_to product_detail_home_path(product.hyphenated_name), method: :get, class: "" do %>
+	              	<%= image_tag ((product&.product_logos&.first&.logo&.url.present? ? product&.product_logos&.first&.logo&.url : "/assets/posters/poster-1.jpg") rescue "") %>
+	            	<% end %>
+            	</div>
+            </div>
+          </div>
+          <!-- Product List Content -->
+          <div class="listing-content">
+            <div class="inner">
+            	<%= link_to product_detail_home_path(product.hyphenated_name), method: :get, class: "" do %>
+            		<h2 class="title"><%= product&.name %></h2>
+            	<% end %>
+              <p><%= product&.description %></p>
+              <%= link_to "details", product_detail_home_path(product.hyphenated_name), method: :get, class: "btn btn-main btn-effect" %>
+            </div>
+            <!-- Buttons -->
+            <div class="buttons">
+              <a href="javascript:void(0);" data-original-title="Rate" data-toggle="tooltip" data-placement="bottom">
+              <i class="icon-heart"></i>
+              </a>
+              <a href="javascript:void(0);" data-original-title="Share" data-toggle="tooltip" data-placement="bottom">
+              <i class="icon-share"></i>
+              </a>
+            </div>
+            <!-- Rating -->
+            <div class="stars">
+              <div class="rating">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

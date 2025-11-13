@@ -1,0 +1,85 @@
+<% # Meta information for the <head> section %>
+<% title @company&.name %>
+<% meta_tag :description, @company&.hyphenated_name %>
+<% meta_tag :keywords, @company&.hyphenated_name %>
+<section class="page-header overlay-gradient" style="background: url(/assets/posters/product-collection.jpg);">
+  <div class="container">
+    <div class="inner">
+      <h2 class="title"><%= @company&.name %></h2>
+      <ol class="breadcrumb">
+        <li><%= link_to "Home", root_path, method: :get %></li>
+        <li><%= @company&.name %></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- =============== END OF PAGE HEADER =============== -->
+<!-- =============== START OF MAIN =============== -->
+<main class="ptb100">
+  <div class="container">
+    <!-- Start of Filters -->
+    <div class="row mb50">
+      <div class="col-md-6">
+        <!-- Layout Switcher -->
+        <div class="layout-switcher">
+          <!-- <a href="celebrities-list.html" class="list active"><i class="fa fa-align-justify"></i></a>
+          <a href="celebrities-grid.html" class="grid"><i class="fa fa-th"></i></a> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <!-- Sort by -->
+        <div class="sort-by">
+          <div class="sort-by-select">
+            <select class="chosen-select-no-single">
+              <option>Default Order</option>
+              <option>Featured</option>
+              <option>Top Viewed</option>
+              <option>Top Rated</option>
+              <option>Newest</option>
+              <option>Oldest</option>
+            </select>
+          </div>
+        </div>
+        <!-- Sort by / End -->
+      </div>
+    </div>
+    <!-- End of Filters -->
+    <!-- Start of Companies List -->
+    <div class="row">
+      <!-- Companies List Item -->
+      <% @brands.each do |brand| %>
+	      <div class="col-md-12 col-sm-12">
+	        <div class="celebrity-list-1">
+	          <div class="celeb-container">
+	            <!-- Company Image -->
+	            <div class="celebrity-image">
+              	<%= link_to brand_detail_path(brand&.hyphenated_name), method: :get do %>
+	              	<img src="/assets/celebrities/celebrity1.jpg" alt="">
+	              <% end %>
+	            </div>
+	            <!-- Company Content -->
+	            <div class="celebrity-content">
+	              <div class="inner">
+	                <h3 class="title">
+	                	<%= link_to brand_detail_path(brand&.hyphenated_name), method: :get do %>
+	              			<%= brand&.name %>
+	              		<% end %>
+	                </h3>
+	                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+	              </div>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+      <% end %>
+    </div>
+    <!-- End of Companies List -->
+    <!-- Start of Pagination -->
+    <div class="row">
+      <div class="col-md-12 col-sm-12">
+      	<%= paginate @brands %>
+      </div>
+    </div>
+    <!-- End of Pagination -->
+  </div>
+</main>

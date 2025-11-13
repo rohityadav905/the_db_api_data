@@ -1,0 +1,36 @@
+<!-- ===== Start of Forget Password wrapper ===== -->
+<div class="forgetpassword-wrapper">
+  <div class="small-dialog-headline fp_content">
+    <h4 class="text-center">Change your password</h4>
+  </div>
+  <div class="small-dialog-content forgot_password">
+    <!-- Start of Forger Password form -->
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+		  <%= render "users/shared/error_messages", resource: resource %>
+		  <%= f.hidden_field :reset_password_token %>
+      <p class="status"></p>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <% if @minimum_password_length %>
+		      <em>(<%= @minimum_password_length %> characters minimum)</em><br />
+		    <% end %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control", placeholder: "Password *", required: true %>
+      </div>
+      <div class="form-group">
+        <label for="password">Password confirmation</label>
+        <%= f.password_field :password_confirmation, autofocus: true, autocomplete: "new-password", class: "form-control", placeholder: "Password confirmation *", required: true %>
+      </div>
+      <div class="form-group">
+      	<%= f.submit "Change my password", class: "btn btn-main btn-effect nomargin" %>
+      </div>
+    <% end %>
+    <!-- End of Forger Password form -->
+    <div class="bottom-links">
+      <%= link_to "Cancel", root_path, method: :get, class: "cancelClick" %>
+    </div>
+  </div>
+  <!-- .small-dialog-content -->
+</div>
+<%#= render "users/shared/links" %>
+<!-- ===== End of Forget Password wrapper ===== -->
+    

@@ -1,0 +1,15 @@
+<center><h1>Product CSV Import</h1></center>
+<div class="import_combined_box">
+  <!-- <div class="export_format"> -->
+    <%#= link_to "Download CSV Format", export_csv_format_admin_teams_path, class: "format_download" %>
+  <!-- </div> -->
+  <div class="import_csv">
+    <h3>Upload CSV</h3>
+    <div>
+      <%= form_tag import_products_data_csv_admin_products_path, method: :post, multipart: true do %>
+        <%= file_field_tag :products_csv, required: true %>
+        <%= submit_tag "Upload", class: "submit_btn" %>
+      <% end %>
+    </div>
+  </div>
+</div>

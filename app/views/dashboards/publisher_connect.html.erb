@@ -1,0 +1,45 @@
+<div class="api_key">
+	<h3>You can send request to distributors.</h3>
+	<%= form_tag({controller: 'dashboards', action: 'send_request_to_distributor'}, {:method => 'put', multipart: true }) do %>
+		<div class="row">
+	    <div class="col">
+				<div class="form-group">
+					<label>Select Distributors</label>
+					<%= select_tag 'distributor_id', options_for_select(@distributor_users.collect{ |u| [u.email, u.id] }), class: "form-control" %>
+				</div>
+			</div>
+			<div class="col">
+				<div class="form-group">
+					<label>Click to apply</label><br>
+					<%= submit_tag "Apply", class: ""  %>
+				</div>
+			</div>
+		</div>
+	<% end %>		
+</div>
+
+<div class="">
+	<h3>Send Requests</h3>
+	<ul>
+		<% if @pending_requests.present? %>
+			<% @pending_requests.each do |req| %>
+				<li><%= req.distributor.email %></li>
+			<% end %>
+		<% else %>	
+			<li>No sent requests found.</li>
+		<% end %>
+	</ul>
+</div>
+
+<div class="">
+	<h3>Approved deals</h3>
+	<ul>
+		<% if @accepted_requests.present? %>
+			<% @accepted_requests.each do |req| %>
+				<li><%= req.distributor.email %></li>
+			<% end %>
+		<% else %>	
+			<li>Not found.</li>
+		<% end %>
+	</ul>
+</div>

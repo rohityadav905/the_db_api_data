@@ -1,0 +1,432 @@
+<!-- =============== START OF SLIDER REVOLUTION SECTION =============== -->
+<%= render 'homes/partials/product_search' %>
+<!-- =============== START OF SLIDER REVOLUTION SECTION =============== -->
+<!-- =============== START OF LATEST PRODUCTS SECTION =============== -->
+<section class="top-vapors ptb100 root_products">
+  <div class="container">
+    <!-- Start of row -->
+    <div class="row">
+      <div class="col-md-8">
+        <h2 class="title">Product Lists</h2>
+      </div>
+      <div class="col-md-4 align-self-center text-right">
+        <!-- <a href="#" class="btn btn-icon btn-main btn-effect">
+        view all
+        <i class="ti-angle-double-right"></i>
+        </a> -->
+      </div>
+    </div>
+    <!-- End of row -->
+    <!-- Start of Product List -->
+    <div class="row mt20">
+    	<% @products.each do |product| %>
+    		<% @product = product %>
+	      <div class="col-md-12 col-sm-12">
+	        <div class="vapor-list-1 mb30">
+	          <div class="listing-container">
+	            <!-- Product List Image -->
+	            <div class="listing-image">
+	              <!-- Play Button -->
+	              <div class="play-btn">
+	                <!-- <a href="https://www.youtube.com/watch?v=Q0CbN8sfihY" class="play-video">
+	                <i class="fa fa-play"></i>
+	                </a> -->
+	              </div>
+	              <!-- Buttons -->
+	              <div class="buttons">
+	                <a href="javascript:void(0);" data-original-title="Rate" data-toggle="tooltip" data-placement="bottom">
+	                <i class="icon-heart"></i>
+	                </a>
+	                <%= render 'homes/partials/share', data: product  %>
+	                <!-- <a href="javascript:void(0);" data-original-title="Share" data-toggle="tooltip" data-placement="bottom">
+	                <i class="icon-share"></i>
+	                </a> -->
+	              </div>
+	              <!-- Rating -->
+	              <div class="stars">
+	                <div class="rating">
+	                  <i class="fa fa-star"></i>
+	                  <i class="fa fa-star"></i>
+	                  <i class="fa fa-star"></i>
+	                  <i class="fa fa-star"></i>
+	                  <i class="fa fa-star-o"></i>
+	                </div>
+	              </div>
+	              <!-- Image -->
+	              <img src="/assets/posters/poster-1.jpg" alt="">
+	            </div>
+	            <!-- Product List Content -->
+	            <div class="listing-content">
+	              <div class="inner">
+	                <h2 class="title"><%= product&.name %></h2>
+	                <p><%= product&.description %></p>
+	                <%= link_to "details", product_detail_home_path(product.hyphenated_name), method: :get, class: "btn btn-main btn-effect"%>
+	              </div>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+      <% end %>
+    </div>
+    <div class="row">
+      <div class="col-md-12 col-sm-12">
+      	<%= paginate @products %>
+      </div>
+    </div>
+    <!-- End of Product List -->
+  </div>
+</section>
+<!-- =============== END OF LATEST PRODUCTS SECTION =============== -->
+<!-- =============== START OF HOW IT WORKS SECTION =============== -->
+<section class="how-it-works bg-light ptb100">
+  <div class="container">
+    <!-- Start of row -->
+    <div class="row justify-content-center">
+      <div class="col-md-7 text-center">
+        <h2 class="title">How it works?</h2>
+        <h6 class="subtitle">We will show you step by step how to start searching products - starting now!</h6>
+      </div>
+    </div>
+    <!-- End of row -->
+    <!-- Start of Timeline -->
+    <div class="timeline">
+      <span class="main-line"></span>
+      <!-- === Start of Timeline Step 1 === -->
+      <div class="timeline-step row">
+        <span class="timeline-step-btn">Step 1</span>
+        <!-- Start of Timeline Text -->
+        <div class="col-md-6 col-sm-12 timeline-text-wrapper">
+          <div class="timeline-text">
+            <h3>Create an account</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </div>
+        </div>
+        <!-- End of Timeline Text -->
+        <!-- Start of Timeline Image -->
+        <div class="col-md-6 col-sm-12 timeline-image-wrapper">
+          <div class="timeline-image">
+            <img src="/assets/other/signup.png" alt="">
+          </div>
+        </div>
+        <!-- End of Timeline Image -->
+      </div>
+      <!-- === End of Timeline Step 1 === -->
+      <!-- === Start of Timeline Step 2 === -->
+      <div class="timeline-step row">
+        <span class="timeline-step-btn" style="color: #2a7bc2; background: #c1ddf5;">Step 2</span>
+        <!-- Start of Timeline Image -->
+        <div class="col-md-6 col-sm-12 timeline-image-wrapper">
+          <div class="timeline-image">
+            <img src="/assets/other/pricing.png" alt="">
+          </div>
+        </div>
+        <!-- End of Timeline Image -->
+        <!-- Start of Timeline Text -->
+        <div class="col-md-6 col-sm-12 timeline-text-wrapper">
+          <div class="timeline-text-right">
+            <h3>Choose your Plan</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </div>
+        </div>
+        <!-- End of Timeline Text -->
+      </div>
+      <!-- === End of Timeline Step 2 === -->
+      <!-- === Start of Timeline Step 3 === -->
+      <div class="timeline-step row">
+        <span class="timeline-step-btn" style="color: #eb305f; background: #f9c8d4;">Step 3</span>
+        <!-- Start of Timeline Text -->
+        <div class="col-md-6 col-sm-12 timeline-text-wrapper">
+          <div class="timeline-text">
+            <h3>Enjoy TheVaporDB</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </div>
+        </div>
+        <!-- End of Timeline Text -->
+        <!-- Start of Timeline Image -->
+        <div class="col-md-6 col-sm-12 timeline-image-wrapper">
+          <div class="timeline-image">
+            <img src="/assets/other/enjoy-db.png" alt="">
+          </div>
+        </div>
+        <!-- End of Timeline Image -->
+      </div>
+      <!-- === End of Timeline Step 3 === -->
+    </div>
+    <!-- End of Timeline -->
+  </div>
+</section>
+<!-- =============== END OF HOW IT WORKS SECTION =============== -->
+<!-- =============== END OF COUNTER SECTION =============== -->
+<section class="counter bg-main-gradient ptb50 text-center">
+  <div class="container">
+    <div class="row">
+      <!-- 1st Count up item -->
+      <div class="col-md-4 col-sm-12">
+        <span class="counter-item" data-from="0" data-to="<%= Product.all.length rescue 0 %>">0</span>
+        <h4>Products</h4>
+      </div>
+      <!-- 2nd Count up item -->
+      <div class="col-md-4 col-sm-12">
+        <span class="counter-item" data-from="0" data-to="<%= Brand.all.length rescue 0 %>">0</span>
+        <h4>Brands</h4>
+      </div>
+      <!-- 3rd Count up item -->
+      <div class="col-md-4 col-sm-12">
+        <span class="counter-item" data-from="0" data-to="<%= User.all.length rescue 0 %>">0</span>
+        <h4>Users</h4>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- =============== END OF COUNTER SECTION =============== -->
+<!-- =============== END OF BECOME PREMIUM SECTION =============== -->
+<section class="become-premium ptb100">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5 col-sm-12 mb50">
+        <h3 class="title">Become a Premium Member</h3>
+        <h6 class="subtitle">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis.</h6>
+      </div>
+      <div class="col-md-7 col-sm-12">
+        <!-- Start of Pricing Table -->
+        <div class="pricing-table-1">
+          <!-- ===== Start of Featured Holder ===== -->
+          <div class="features-holder">
+            <div class="features-title">
+              <h5>What You Get</h5>
+            </div>
+            <!-- Start of Features List -->
+            <div class="features-list-wrapper">
+              <ul class="features-list">
+                <!-- List Item -->
+                <li>
+                  <h6>HD available</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>Ultra HD available</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>Unlimited Products</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>Watch on your phone & tablet</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>Download and watch offline</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>Screens you can watch</h6>
+                </li>
+                <!-- List Item -->
+                <li>
+                  <h6>First Month Free</h6>
+                </li>
+              </ul>
+            </div>
+            <!-- Start of Features List -->
+          </div>
+          <!-- ===== End of Featured Holder ===== -->
+          <!-- ===== Start of Price Table Featured ===== -->
+          <div class="price-table price-table-featured">
+            <!-- Start of Table Header -->
+            <div class="table-header">
+              <h5>Premium</h5>
+            </div>
+            <!-- End of Table Header -->
+            <!-- Start Table Content -->
+            <div class="table-content">
+              <ul>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-check"></i></li>
+                <li>5</li>
+                <li><i class="fa fa-check"></i></li>
+              </ul>
+            </div>
+            <!-- End Table Content -->
+            <!-- Start Table Footer -->
+            <div class="table-footer">
+              <div class="price-holder">
+                <span class="currency">$</span>
+                <span class="price">19.99</span>
+                <span class="time">/ mon</span>
+              </div>
+              <a href="javascript:void(0);" target="_self" class="btn btn-main btn-effect"><i class="fa fa-shopping-cart"></i></a>
+            </div>
+            <!-- End Table Footer -->
+          </div>
+          <!-- ===== End of Price Table Featured ===== -->
+          <!-- ===== Start of Price Table ===== -->
+          <div class="price-table">
+            <!-- Start of Table Header -->
+            <div class="table-header">
+              <h5>Basic</h5>
+            </div>
+            <!-- End of Table Header -->
+            <!-- Start Table Content -->
+            <div class="table-content">
+              <ul>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-times"></i></li>
+                <li><i class="fa fa-check"></i></li>
+                <li><i class="fa fa-times"></i></li>
+                <li><i class="fa fa-times"></i></li>
+                <li>1</li>
+                <li><i class="fa fa-check"></i></li>
+              </ul>
+            </div>
+            <!-- End Table Content -->
+            <!-- Start Table Footer -->
+            <div class="table-footer">
+              <div class="price-holder">
+                <span class="currency">$</span>
+                <span class="price">9.99</span>
+                <span class="time">/ mon</span>
+              </div>
+              <a href="javascript:void(0);" target="_self" class="btn btn-main btn-effect"><i class="fa fa-shopping-cart"></i></a>
+            </div>
+            <!-- End Table Footer -->
+          </div>
+          <!-- ===== End of Price Table ===== -->
+        </div>
+        <!-- End of Pricing Table -->
+      </div>
+    </div>
+  </div>
+</section>
+<!-- =============== END OF BECOME PREMIUM SECTION =============== -->
+<!-- =============== END OF BLOG SECTION =============== -->
+<section class="blog bg-light ptb100">
+  <div class="container">
+    <!-- Start of row -->
+    <div class="row justify-content-center">
+      <div class="col-md-7 text-center">
+        <h2 class="title">Latest News</h2>
+        <h6 class="subtitle">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy consectetuer adipiscing.</h6>
+      </div>
+    </div>
+    <!-- End of row -->
+    <!-- Start of row -->
+    <div class="row mt50">
+      <!-- 1st Blog Item -->
+      <div class="col-md-4">
+        <div class="bloglist-post-holder shadow-hover">
+          <!-- Blog Post Thumbnail -->
+          <a href="blog-post-detail.html" class="bloglist-thumb-link hover-link">
+            <div class="bloglist-post-thumbnail" style="background: url(/assets/blog/bloglist-1.jpg)"></div>
+          </a>
+          <!-- Blog Post Text Wrapper -->
+          <div class="bloglist-text-wrapper">
+            <!-- Author Avatar -->
+            <span class="circle-img bloglist-avatar">
+            <img src="/assets/user.png" width="50" height="50" alt="author img">
+            </span>
+            <h4 class="bloglist-title">
+              <a href="blog-post-detail.html">Top 10 Action Products</a>
+            </h4>
+            <div class="bloglist-meta">
+              <i class="fa fa-calendar"></i> 01/02/2018
+            </div>
+            <div class="bloglist-excerpt">
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis...</p>
+              <a href="javascript:void(0);" class="btn btn-main btn-effect">read more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 2nd Blog Item -->
+      <div class="col-md-4">
+        <div class="bloglist-post-holder shadow-hover">
+          <!-- Blog Post Thumbnail -->
+          <a href="blog-post-detail.html" class="bloglist-thumb-link hover-link">
+            <div class="bloglist-post-thumbnail" style="background: url(/assets/blog/bloglist-2.jpg)"></div>
+          </a>
+          <!-- Blog Post Text Wrapper -->
+          <div class="bloglist-text-wrapper">
+            <!-- Author Avatar -->
+            <span class="circle-img bloglist-avatar">
+            <img src="/assets/user.png" width="50" height="50" alt="author img">
+            </span>
+            <h4 class="bloglist-title">
+              <a href="blog-post-detail.html">Oscar Awards</a>
+            </h4>
+            <div class="bloglist-meta">
+              <i class="fa fa-calendar"></i> 01/02/2018
+            </div>
+            <div class="bloglist-excerpt">
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis...</p>
+              <a href="javascript:void(0);" class="btn btn-main btn-effect">read more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 3rd Blog Item -->
+      <div class="col-md-4">
+        <div class="bloglist-post-holder shadow-hover">
+          <!-- Blog Post Thumbnail -->
+          <a href="blog-post-detail.html" class="bloglist-thumb-link hover-link">
+            <div class="bloglist-post-thumbnail" style="background: url(/assets/blog/bloglist-3.jpg)"></div>
+          </a>
+          <!-- Blog Post Text Wrapper -->
+          <div class="bloglist-text-wrapper">
+            <!-- Author Avatar -->
+            <span class="circle-img bloglist-avatar">
+            <img src="/assets/user.png" width="50" height="50" alt="author img">
+            </span>
+            <h4 class="bloglist-title">
+              <a href="blog-post-detail.html">Top Upcoming Products</a>
+            </h4>
+            <div class="bloglist-meta">
+              <i class="fa fa-calendar"></i> 01/02/2018
+            </div>
+            <div class="bloglist-excerpt">
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis...</p>
+              <a href="javascript:void(0);" class="btn btn-main btn-effect">read more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End of row -->
+  </div>
+</section>
+<!-- =============== END OF BLOG SECTION =============== -->
+<!-- =============== END OF SUBSCRIBE SECTION =============== -->
+<section class="subscribe bg-light2 ptb100">
+  <div class="container">
+    <!-- Start of row -->
+    <div class="row justify-content-center">
+      <div class="col-md-7 text-center">
+        <h2 class="title">Join TheVaporDB Now!</h2>
+        <h6 class="subtitle">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy consectetuer adipiscing.</h6>
+      </div>
+    </div>
+    <!-- End of row -->
+    <!-- Start of row -->
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-sm-10 col-12">
+        <!-- Subscribe Form -->
+        <%= form_tag({controller: 'homes', action: 'subscription_request'}, {method: 'post', multipart: true, class: "mt50"}) do %>
+        	<!-- class: "mailchimp mt50" -->
+          <!-- Form -->
+          <div class="form-group">
+            <div class="input-group">
+              <%= email_field_tag :email, "", class: "form-control", placeholder: "Your Email", id: "mc-email", autocomplete: "off" %>
+              <label for="mc-email"></label>
+              <%= button_tag "Subscribe", class: "btn btn-main btn-effect" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <!-- End of row -->
+  </div>
+</section>
+<!-- =============== END OF SUBSCRIBE SECTION =============== -->

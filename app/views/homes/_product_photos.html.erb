@@ -1,0 +1,25 @@
+<div class="panel product_photos_list">
+  <h4 class="title"><bdi>Photos</bdi></h4>
+    <div id="cast_scroller" class="scroller_wrap should_fade is_fading">
+      <ol class="people scroller">
+      	<% if @product.product_logos.present? %>
+        	<% @product.product_logos.each do |product_logo| %>
+	          <li class="element">
+	            <a href="javascript:void(0);">
+	              <%= image_tag ((product_logo&.logo&.url.present? ? product_logo&.logo&.url(:w250) : "/assets/blog/bloglist-1.jpg") rescue ""), class: "profile", loading: "lazy" %>
+	            </a>
+	            <!-- <p><a href="/person/2231-samuel-l-jackson">Samuel L. Jackson</a></p>
+	            <p class="character">
+	                Nick Fury
+	            </p>
+	            <p class="episode_count">6 Episodes</p> -->
+	          </li>
+	        <% end %>
+        <% else %>
+        	<li class="element">
+            <%= image_tag "/assets/blog/bloglist-1.jpg", class: "profile" %>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+</div>

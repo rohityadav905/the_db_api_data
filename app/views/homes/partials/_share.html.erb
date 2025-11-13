@@ -1,0 +1,30 @@
+<div class="tooltip">
+	<i class="icon-share"></i>
+  <span class="tooltiptext"><%= social_share_button_tag(data.name, popup: "true") %></span>
+</div>
+<style>
+	.tooltip {
+	  position: relative;
+	  display: inline-block;
+	  border-bottom: 1px dotted black;
+	}
+	.tooltip .tooltiptext {
+	  visibility: hidden;
+	  width: 120px;
+	  background-color: black;
+	  color: #fff;
+	  text-align: center;
+	  border-radius: 6px;
+	  padding: 15px 0px 8px 7px;
+	  position: absolute;
+	  z-index: 1;
+	  top: -5px;
+	  left: 25px;
+	}
+	.tooltip:hover .tooltiptext {
+	  visibility: visible;
+	}
+	.tooltip {
+		opacity: 1;
+	}
+</style>

@@ -1,0 +1,45 @@
+<h3>Review Applications:</h3>
+<div class="api_key">
+	<h5>Received pending deals</h5>
+	<ul>
+		<% if @pending_requests.present? %>
+			<% @pending_requests.each do |req| %>
+				<li>
+					<%= form_tag({controller: 'dashboards', action: 'accept_publisher_request'}, {:method => 'put', multipart: true }) do %>
+						<div class="row">
+					    <div class="col">
+								<div class="form-group">
+									<%= req.publisher.email %>
+									<%= hidden_field_tag :publisher_id, req.publisher.id %>
+								</div>
+							</div>
+							<div class="col">
+								<div class="form-group">
+									<%= submit_tag "Apply", class: ""  %>
+									<%= link_to reject_publisher_request_path(publisher_id: req.publisher.id), method: :get, class:"", id: "reset_api_key_btn" do %>
+										<button>Reject</button>
+									<% end %>
+								</div>
+							</div>
+						</div>
+					<% end %>	
+				</li>
+			<% end %>	
+		<% else %>	
+			<li>No received request found.</li>
+		<% end %>
+	</ul>
+</div>
+
+<div class="">
+	<h5>Approved deals</h5>
+	<ul>
+		<% if @accepted_requests.present? %>
+			<% @accepted_requests.each do |req| %>
+				<li><%= req.publisher.email %></li>
+			<% end %>
+		<% else %>	
+			<li>Not found.</li>
+		<% end %>
+	</ul>
+</div>

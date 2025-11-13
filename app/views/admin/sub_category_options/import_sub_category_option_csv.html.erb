@@ -1,0 +1,12 @@
+<center><h1>Sub Category Options CSV Import</h1></center>
+<div class="import_combined_box">
+  <div class="import_csv">
+    <h3>Upload CSV</h3>
+    <div>
+      <%= form_tag import_sub_category_options_data_csv_admin_sub_category_options_path, method: :post, multipart: true do %>
+        <%= file_field_tag :sub_category_options_csv, required: true %>
+        <%= submit_tag "Upload", class: "submit_btn" %>
+      <% end %>
+    </div>
+  </div>
+</div>

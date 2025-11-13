@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <!-- ===== Mobile viewport optimized ===== -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
+    <!-- ===== Meta Tags - Description for Search Engine purposes ===== -->
+    <title>
+		  <%= if content_for?(:title) then yield(:title) + ' | ' end %>
+		  TheVapordb
+		</title>
+    <meta name='description' content='<%= yield_meta_tag(:description, 'TheVaporDb - companies, brands, products, categories and sub-categories') %>' />
+		<meta name='keywords' content='<%= yield_meta_tag(:keywords, 'companies, brands, products, categories and sub-categories') %>' />
+    <meta name='author' content='<%= yield_meta_tag(:author, 'TheVaporDb') %>' />
+    <!-- ===== Favicon & Different size apple touch icons ===== -->
+    <link rel="shortcut icon" href="/assets/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="57x57" href="/assets/apple-touch-icon-iphone.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/assets/apple-touch-icon-ipad.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/assets/apple-touch-icon-iphone-retina.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/assets/apple-touch-icon-ipad-retina.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="/assets/apple-touch-icon-ipad-pro.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-iphone-6-plus.png">
+    <link rel="icon" sizes="192x192" href="/assets/icon-hd.png">
+    <link rel="icon" sizes="128x128" href="/assets/icon.png">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/assets/style.css">
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <script src="/assets/jquery-3.2.1.min.js"></script>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if user_signed_in? %>
+    	<%= render 'layouts/partials/navbar' %>
+    	<%= yield %>
+    <% else %>
+    	<%= render 'layouts/partials/preload' %>
+    	<div class="wrapper">
+    		<% if ( (params[:controller] == "users/sessions") && (params[:action] == "new") ) || ( (params[:controller] == "users/sessions") && (params[:action] == "create") ) || ( (params[:controller] == "devise/registrations") && (params[:action] == "new") ) || ( (params[:controller] == "devise/registrations") && (params[:action] == "create") ) || ( (params[:controller] == "devise/passwords") && (params[:action] == "new") ) || ( (params[:controller] == "devise/passwords") && (params[:action] == "create") ) %>
+    			<%= render 'layouts/partials/login_signup_header' %>
+      	<% else %>
+      		<%= render 'layouts/partials/header' %>
+      		<%= yield %>
+      		<%= render 'layouts/partials/footer' %>
+    		<% end %>
+      </div>
+      <% if ( (params[:controller] == "homes") && (params[:action] == "index") ) %>
+    		<%= render 'homes/partials/index_footer' %>
+    	<% elsif ( (params[:controller] == "homes") && (params[:action] == "contact_us") ) %>
+    		<%= render 'homes/partials/contact_us_footer' %>
+    	<% else %>
+    		<%= render 'homes/partials/index_footer' %>		
+    	<% end %>	
+    <% end %>
+  </body>
+</html>
+
+<% unless (Rails.env == "development") %>
+	<script src="/assets/jquery-3.2.1.min.js"></script>
+	<script src="/assets/bootstrap.min.js"></script>
+	<script src="/assets/jquery.ajaxchimp.js"></script>
+	<script src="/assets/jquery.magnific-popup.min.js"></script>
+	<script src="/assets/jquery.mmenu.js"></script>
+	<script src="/assets/jquery.inview.min.js"></script>
+	<script src="/assets/jquery.countTo.min.js"></script>
+	<script src="/assets/jquery.countdown.min.js"></script>
+	<script src="/assets/owl.carousel.min.js"></script>
+	<script src="/assets/imagesloaded.pkgd.min.js"></script>
+	<script src="/assets/isotope.pkgd.min.js"></script>
+	<script src="/assets/headroom.js"></script>
+	<script src="/assets/custom.js"></script>
+	<script src="/assets/revolution/jquery.themepunch.tools.min.js"></script>
+	<script src="/assets/revolution/jquery.themepunch.revolution.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.actions.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.carousel.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.kenburn.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.layeranimation.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.migration.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.navigation.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.parallax.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.slideanims.min.js"></script>
+	<script src="/assets/revolution/extensions/revolution.extension.video.min.js"></script>
+<% end %>
